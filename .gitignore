@@ -1,0 +1,17 @@
+node_modules/
+**/.output/
+**/dist/
+**/dist-ssr/
+**/.tanstack/
+**/.nitro/
+**/.vinxi/
+**/.wrangler/
+**/.sync-staging/
+*.log
+.env
+.env.*
+!.env.example
+apps/api/config.json
+.source-snapshot.json
+.verification/
+

@@ -1,0 +1,161 @@
+# Delta Sales Hub
+
+Aplicação web para gerenciamento de vendas e pedidos, com recursos de consulta de produtos, preços e integração com uma API local e o Supabase.
+
+O projeto foi desenvolvido utilizando:
+
+* React
+* TypeScript
+* TanStack Router
+* Vite
+* Supabase
+
+## Requisitos
+
+Antes de iniciar o projeto, verifique se os seguintes requisitos estão instalados e configurados:
+
+* Node.js 20 ou superior
+* npm
+* API local disponível na porta `3000`
+* Projeto Supabase configurado
+
+## Instalação
+
+Clone o repositório e acesse a pasta do projeto:
+
+```powershell
+git clone https://github.com/ilaRuiz/pedido_vendas_local.git
+cd pedido_vendas_local
+```
+
+Instale as dependências:
+
+```powershell
+npm install
+```
+
+Crie o arquivo de variáveis de ambiente com base no exemplo:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Abra o arquivo `.env` e preencha as variáveis com as credenciais do seu projeto Supabase.
+
+> O arquivo `.env` contém informações sensíveis e não deve ser enviado ao GitHub.
+
+## Executando em desenvolvimento
+
+### Acesso somente na máquina local
+
+```powershell
+npm run dev -- --port 8080
+```
+
+Acesse:
+
+```text
+http://localhost:8080
+```
+
+### Acesso pela rede local
+
+```powershell
+npm run dev -- --host 0.0.0.0 --port 8080
+```
+
+Em outro computador ou dispositivo conectado à mesma rede, acesse:
+
+```text
+http://IP_DA_MAQUINA:8080
+```
+
+Exemplo:
+
+```text
+http://192.168.1.100:8080
+```
+
+## Configuração da API local
+
+A aplicação depende de uma API local executando, por padrão, na porta `3000`.
+
+Quando a API estiver na mesma máquina em que o navegador está sendo utilizado, configure o endereço:
+
+```text
+http://localhost:3000
+```
+
+Quando a API estiver em outra máquina da rede, utilize o IP do servidor:
+
+```text
+http://IP_DO_SERVIDOR:3000
+```
+
+Exemplo:
+
+```text
+http://192.168.1.50:3000
+```
+
+Certifique-se de que a porta `3000` esteja liberada no firewall do servidor.
+
+## Gerando o build de produção
+
+Para gerar a versão de produção da aplicação:
+
+```powershell
+npm run build
+```
+
+Os arquivos gerados serão armazenados na pasta:
+
+```text
+dist
+```
+
+## Supabase
+
+As migrações do banco de dados estão localizadas em:
+
+```text
+supabase/migrations
+```
+
+Antes de executar o projeto, verifique se:
+
+* As credenciais do Supabase estão preenchidas corretamente no arquivo `.env`.
+* As migrações necessárias foram aplicadas.
+* As políticas de acesso e autenticação estão configuradas no Supabase.
+
+## Estrutura principal
+
+```text
+public/                 Arquivos públicos
+src/                    Código-fonte da aplicação
+supabase/               Configurações e migrações do Supabase
+.env.example            Exemplo de variáveis de ambiente
+package.json            Dependências e scripts do projeto
+vite.config.ts          Configuração do Vite
+tsconfig.json           Configuração do TypeScript
+```
+
+## Scripts disponíveis
+
+```powershell
+npm run dev
+```
+
+Inicia o servidor de desenvolvimento.
+
+```powershell
+npm run build
+```
+
+Gera o build de produção.
+
+```powershell
+npm run preview
+```
+
+Executa localmente uma prévia do build de produção.

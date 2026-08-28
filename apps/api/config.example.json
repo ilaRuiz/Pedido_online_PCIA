@@ -1,0 +1,59 @@
+{
+  "server": {
+    "port": 3000,
+    "corsOrigin": "*"
+  },
+  "firebird": {
+    "defaultDatabase": "dss",
+    "databases": [
+      {
+        "alias": "dss",
+        "host": "127.0.0.1",
+        "port": 3050,
+        "database": "C:\\Dados\\DSS.FDB",
+        "user": "PREENCHA_USUARIO",
+        "password": "PREENCHA_SENHA",
+        "lowercase_keys": false,
+        "role": null,
+        "pageSize": 4096
+      },
+      {
+        "alias": "br",
+        "host": "127.0.0.1",
+        "port": 3050,
+        "database": "C:\\Dados\\BR.FDB",
+        "user": "PREENCHA_USUARIO",
+        "password": "PREENCHA_SENHA",
+        "lowercase_keys": false,
+        "role": null,
+        "pageSize": 4096
+      }
+    ]
+  },
+  "schedulers": [
+    {
+      "enabled": true,
+      "databaseAlias": "dss",
+      "intervalMs": 60000,
+      "runOnStart": false,
+      "procedureSql": "EXECUTE PROCEDURE X_PROCESSA_ESTOQUE_PENDENTE(50)"
+    },
+    {
+      "enabled": true,
+      "databaseAlias": "br",
+      "intervalMs": 60000,
+      "runOnStart": false,
+      "procedureSql": "EXECUTE PROCEDURE X_PROCESSA_ESTOQUE_PENDENTE(50)"
+    }
+  ],
+  "catalogSync": {
+    "enabled": true,
+    "databaseAliases": [
+      "dss",
+      "br"
+    ],
+    "intervalMs": 300000,
+    "timeZone": "America/Cuiaba",
+    "envFile": "../web/.env"
+  }
+}

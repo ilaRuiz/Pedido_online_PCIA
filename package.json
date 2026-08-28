@@ -1,0 +1,21 @@
+{
+  "name": "pedido-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Delta Sales Hub e API Vendas em um unico projeto local.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "postinstall": "npm run setup",
+    "setup": "npm ci --prefix apps/api && npm ci --prefix apps/web",
+    "dev": "node scripts/run.mjs dev",
+    "build": "npm --prefix apps/web run build",
+    "start": "node scripts/run.mjs start",
+    "check": "node scripts/run.mjs check",
+    "test": "node --test tests/*.test.mjs && npm --prefix apps/api test && node --test apps/web/tests/*.test.mjs",
+    "test:web": "node --test tests/web-smoke.mjs",
+    "typecheck": "node apps/web/node_modules/typescript/bin/tsc --project apps/web/tsconfig.json --noEmit",
+    "lint": "npm --prefix apps/web run lint",
+    "verify:sources": "node scripts/source-snapshot.mjs verify"
+  }
+}
