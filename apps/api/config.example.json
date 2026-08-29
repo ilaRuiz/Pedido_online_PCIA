@@ -44,6 +44,20 @@
       "intervalMs": 60000,
       "runOnStart": false,
       "procedureSql": "EXECUTE PROCEDURE X_PROCESSA_ESTOQUE_PENDENTE(50)"
+    },
+    {
+      "enabled": true,
+      "databaseAlias": "dss",
+      "intervalMs": 600000,
+      "runOnStart": false,
+      "sql": "UPDATE OPERACOES SET IDN_ENTREGA_FUTURA = 'S' WHERE CODOPER = 101"
+    },
+    {
+      "enabled": true,
+      "databaseAlias": "br",
+      "intervalMs": 600000,
+      "runOnStart": false,
+      "sql": "UPDATE OPERACOES SET IDN_ENTREGA_FUTURA = 'S' WHERE CODOPER = 101"
     }
   ],
   "catalogSync": {

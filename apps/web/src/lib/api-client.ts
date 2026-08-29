@@ -29,6 +29,7 @@ export interface ApiCallOptions {
 /**
  * O middleware novo separa os bancos pelo alias da rota. Os cadastros atuais
  * usam 1 para DSS e 2 para BR; os próprios aliases também são aceitos.
+ * Esses identificadores escolhem o banco, não o CODFILIAL dentro dele.
  */
 export function getApiDatabaseAlias(filial: string | number | null | undefined): "dss" | "br" {
   const value = String(filial ?? getFilialAtual())
@@ -72,8 +73,8 @@ export async function apiCall<T = any>(
   if (dataFiltro) params.set("data", dataFiltro);
   const query = params.size > 0 ? `${sep}${params.toString()}` : "";
   const url = `${base}${resolvedPath.startsWith("/") ? "" : "/"}${resolvedPath}${query}`;
-  const filialAtual = getApiDatabaseAlias(filial);
-  const codfilial = filialAtual === "br" ? 2 : 1;
+  // DSS e BR são bancos separados; ambos usam a filial interna 1.
+  const codfilial = 1;
   // Mantém compatibilidade com middlewares que leem a filial do corpo do POST
   // em vez da query string. Um valor fornecido pelo chamador nunca é sobrescrito.
   const requestBody =

@@ -16,11 +16,13 @@ function startSingleScheduler(scheduler, config, databaseRegistry) {
 
   const intervalMs = Number(scheduler.intervalMs || 60000);
   const databaseAlias = scheduler.databaseAlias || config.firebird.defaultDatabase;
-  const procedureSql = scheduler.procedureSql;
+  // `procedureSql` permanece aceito para compatibilidade com as configuracoes
+  // anteriores. Novas rotinas podem executar qualquer comando pelo campo `sql`.
+  const commandSql = scheduler.sql || scheduler.procedureSql;
   const runOnStart = Boolean(scheduler.runOnStart);
 
-  if (!procedureSql) {
-    console.warn('[scheduler] procedureSql nao configurado. Timer nao iniciado.');
+  if (!commandSql) {
+    console.warn('[scheduler] sql nao configurado. Timer nao iniciado.');
     return null;
   }
 
@@ -36,10 +38,10 @@ function startSingleScheduler(scheduler, config, databaseRegistry) {
 
     try {
       const databaseConfig = databaseRegistry.getDatabaseConfig(databaseAlias);
-      await withDatabase(databaseConfig, (database) => execute(database, procedureSql));
-      console.log(`[scheduler] Procedure executada em ${databaseAlias}: ${procedureSql}`);
+      await withDatabase(databaseConfig, (database) => execute(database, commandSql));
+      console.log(`[scheduler] Comando executado em ${databaseAlias}: ${commandSql}`);
     } catch (error) {
-      console.error('[scheduler] Erro ao executar procedure:', error.message);
+      console.error(`[scheduler] Erro ao executar comando em ${databaseAlias}:`, error.message);
     } finally {
       running = false;
     }

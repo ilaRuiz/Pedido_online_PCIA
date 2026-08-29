@@ -10,10 +10,12 @@ Edite o arquivo `config.json`:
 - `firebird.defaultDatabase`: alias usado quando a rota nao informa banco.
 - `firebird.databases`: lista de bancos Firebird disponiveis.
 - `schedulers`: lista de processamentos automaticos; cada item deve informar o
-  `databaseAlias` do banco que recebera a procedure.
+  `databaseAlias` do banco que recebera o comando.
 - `schedulers[].intervalMs`: intervalo do processamento automatico.
 - `schedulers[].runOnStart`: executa tambem ao iniciar, antes do primeiro intervalo.
-- `schedulers[].procedureSql`: procedure executada pelo timer.
+- `schedulers[].sql`: comando SQL executado pelo timer.
+- `schedulers[].procedureSql`: nome antigo, mantido para compatibilidade com as
+  procedures ja configuradas.
 
 Exemplo para adicionar outro banco:
 
